@@ -1,6 +1,6 @@
-/* Angaza Tailoring Hub v228 - Editable Atelier Location */
+/* Angaza Tailoring Hub v229 - Editable Atelier Location */
 (function() {
-  const LOC_KEY = 'angaza_atelier_location_v228';
+  const LOC_KEY = 'angaza_atelier_location_v229';
   const DEFAULT_LOC = 'Simatwet / Amagoro • Kitale–Eldoret Rd';
 
   function getLoc() {
@@ -60,9 +60,9 @@
 
     // Also update old seed note in localStorage if untouched
     try {
-      const raw = localStorage.getItem('angaza_atelier_notes_v228');
+      const raw = localStorage.getItem('angaza_atelier_notes_v229');
       if (raw && raw.includes('Simatwet / Amagoro • Kitale–Eldoret Rd')) {
-        localStorage.setItem('angaza_atelier_notes_v228', raw.replaceAll("Simatwet / Amagoro • Kitale–Eldoret Rd", "Simatwet / Amagoro"));
+        localStorage.setItem('angaza_atelier_notes_v229', raw.replaceAll("Simatwet / Amagoro • Kitale–Eldoret Rd", "Simatwet / Amagoro"));
       }
     } catch (e) {}
   }
