@@ -1,6 +1,6 @@
-/* Angaza Tailoring Hub v220 - Clean Home + Collapsible Calc + Atelier Notebook */
+/* Angaza Tailoring Hub v221 - Clean Home + Collapsible Calc + Atelier Notebook */
 (function() {
-  const NOTE_KEY = 'angaza_atelier_notes_v220';
+  const NOTE_KEY = 'angaza_atelier_notes_v221';
 
   function loadNotes() {
     try {
@@ -12,7 +12,7 @@
         id: 'seed-1',
         date: '2026-11-30',
         tag: 'Atelier Log',
-        title: 'Sirende & Endebess Fitting Queue',
+        title: 'Simatwet / Amagoro • Kitale–Eldoret Rd Fitting Queue',
         body: 'Check lining yardage before cutting kitenge orders. Confirm weekend fitting slots.'
       }
     ];
@@ -47,11 +47,11 @@
       }
     });
 
-    if (!calcCard || document.getElementById('angaza-v220-calc-toggle')) return;
+    if (!calcCard || document.getElementById('angaza-v221-calc-toggle')) return;
 
     // Wrap existing calculator children inside a collapsible body
     const calcBody = document.createElement('div');
-    calcBody.id = 'angaza-v220-calc-body';
+    calcBody.id = 'angaza-v221-calc-body';
     calcBody.style.display = 'none';
     calcBody.style.marginTop = '10px';
     while (calcCard.firstChild) {
@@ -59,14 +59,14 @@
     }
 
     const calcHeader = document.createElement('button');
-    calcHeader.id = 'angaza-v220-calc-toggle';
+    calcHeader.id = 'angaza-v221-calc-toggle';
     calcHeader.type = 'button';
     calcHeader.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;padding:4px 2px;font-size:15px;font-weight:700;color:#1e3a8a;cursor:pointer;text-align:left;';
-    calcHeader.innerHTML = '<span>📏 Quick Measurement &amp; Material Calculator</span><span id="angaza-v220-calc-arrow">▼</span>';
+    calcHeader.innerHTML = '<span>📏 Quick Measurement &amp; Material Calculator</span><span id="angaza-v221-calc-arrow">▼</span>';
     calcHeader.onclick = function() {
       const open = calcBody.style.display !== 'none';
       calcBody.style.display = open ? 'none' : 'block';
-      document.getElementById('angaza-v220-calc-arrow').textContent = open ? '▼' : '▲';
+      document.getElementById('angaza-v221-calc-arrow').textContent = open ? '▼' : '▲';
     };
 
     calcCard.appendChild(calcHeader);
@@ -74,15 +74,15 @@
 
     // Build Atelier Notebook & Dated Notes drawer right below Calculator
     const nbCard = document.createElement('div');
-    nbCard.id = 'angaza-v220-notebook-card';
+    nbCard.id = 'angaza-v221-notebook-card';
     nbCard.style.cssText = 'background:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;padding:12px 14px;margin:12px 0 84px 0;box-shadow:0 2px 6px rgba(15,23,42,0.06);';
 
     nbCard.innerHTML = `
-      <button id="angaza-v220-nb-toggle" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;padding:4px 2px;font-size:15px;font-weight:700;color:#1e3a8a;cursor:pointer;text-align:left;">
+      <button id="angaza-v221-nb-toggle" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;padding:4px 2px;font-size:15px;font-weight:700;color:#1e3a8a;cursor:pointer;text-align:left;">
         <span>📓 Atelier Notebook &amp; Dated Notes</span>
-        <span id="angaza-v220-nb-arrow">▼</span>
+        <span id="angaza-v221-nb-arrow">▼</span>
       </button>
-      <div id="angaza-v220-nb-body" style="display:none;margin-top:12px;">
+      <div id="angaza-v221-nb-body" style="display:none;margin-top:12px;">
         <div style="display:flex;gap:6px;margin-bottom:8px;">
           <input id="nb-date" type="date" style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;" />
           <select id="nb-tag" style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;background:#f8fafc;">
@@ -104,11 +104,11 @@
     const dateInput = document.getElementById('nb-date');
     dateInput.value = new Date().toISOString().slice(0, 10);
 
-    document.getElementById('angaza-v220-nb-toggle').onclick = function() {
-      const body = document.getElementById('angaza-v220-nb-body');
+    document.getElementById('angaza-v221-nb-toggle').onclick = function() {
+      const body = document.getElementById('angaza-v221-nb-body');
       const open = body.style.display !== 'none';
       body.style.display = open ? 'none' : 'block';
-      document.getElementById('angaza-v220-nb-arrow').textContent = open ? '▼' : '▲';
+      document.getElementById('angaza-v221-nb-arrow').textContent = open ? '▼' : '▲';
     };
 
     function renderNotes() {
