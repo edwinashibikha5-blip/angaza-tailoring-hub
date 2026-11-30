@@ -13,7 +13,7 @@ window.angazaFabTip=function(){
   if(window._v202AIStudio)return;window._v202AIStudio=true;
   var st=document.createElement('style');
   st.textContent=
-    'body[data-active-tab="tab-ai"] #tab-ai{display:block!important;}'+
+    'nav, .bottom-nav{display:flex!important;flex-wrap:nowrap!important;justify-content:space-around!important;}nav button, .bottom-nav button{padding:9px 3px!important;font-size:11px!important;white-space:nowrap!important;flex:1 1 0!important;min-width:0!important;}body[data-active-tab="tab-ai"] #tab-ai{display:block!important;}'+
     'body[data-active-tab]:not([data-active-tab="tab-ai"]) #tab-ai{display:none!important;}'+
     '.ai202-hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 65%,#1d4ed8 100%);color:#fff;padding:12px;border-radius:12px;margin-bottom:8px;box-shadow:0 3px 8px rgba(15,23,42,.18);}'+
     '.ai202-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(250,204,21,.4);color:#fef08a;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;margin-right:4px;}'+
