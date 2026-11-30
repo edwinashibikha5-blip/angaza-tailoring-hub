@@ -10,7 +10,7 @@
   window.angazaStockStep=function(idx,delta){
     var v=getVault();if(!Array.isArray(v.shopItems)||!v.shopItems[idx])return;
     var it=v.shopItems[idx],cur=Number(it.qty!=null?it.qty:(it.stock||0));
-    var nxt=Math.max(0,cur+delta);it.qty=nxt;it.stock=nxt;
+    var nxt=Math.max(0,cur+delta);it.qty=nxt;it.stock=nxt;it.count=nxt;it.quantity=nxt;
     addLog((delta>0?'+':'')+delta+' '+it.name+' (Now: '+nxt+')');
     saveVault(v);angazaOpenStockMgr(window._v210FinMode);
   };
@@ -22,7 +22,7 @@
     var price=presetNm?0:Math.max(0,Number((document.getElementById('st210-price')||{}).value)||0);
     if(!nm){alert('Enter item name');return;}
     var v=getVault();if(!Array.isArray(v.shopItems))v.shopItems=[];
-    v.shopItems.unshift({name:nm,category:cat,qty:qty,stock:qty,cost:cost,price:price});
+    v.shopItems.unshift({name:nm,category:cat,qty:qty,stock:qty,count:qty,quantity:qty,cost:cost,price:price});
     addLog('Added '+nm+' ('+qty+' '+cat+')');
     saveVault(v);angazaOpenStockMgr(window._v210FinMode);
   };
@@ -38,7 +38,7 @@
     var items=getVault().shopItems||[];
     var rows=[withPrices?'Item,Category,Qty,Unit Cost (KES),Selling Price (KES),Total Value (KES)':'Item,Category,Qty,Status'];
     items.forEach(function(x){
-      var q=Number(x.qty!=null?x.qty:(x.stock||0)),c=Number(x.cost||0),p=Number(x.price||0);
+      var q=Number(x.qty??x.count??x.quantity??x.stock??0)||0,c=Number(x.cost||0),p=Number(x.price||0);
       var nm='"'+String(x.name||'').replace(/"/g,'""')+'"';
       rows.push(withPrices?[nm,x.category||'General',q,c,p,q*c].join(','):[nm,x.category||'General',q,q<=2?'LOW STOCK':'OK'].join(','));
     });
@@ -51,7 +51,7 @@
     var old=document.getElementById('v210-stock-modal');if(old)old.remove();
     var items=getVault().shopItems||[],logs=getLogs(),cmt=getCMT(),low=[],totVal=0;
     var rows=items.map(function(x,i){
-      var q=Number(x.qty!=null?x.qty:(x.stock||0)),c=Number(x.cost||0),p=Number(x.price||0);
+      var q=Number(x.qty??x.count??x.quantity??x.stock??0)||0,c=Number(x.cost||0),p=Number(x.price||0);
       if(q<=2)low.push(x.name+' ('+q+')');
       totVal+=q*c;
       return '<tr style="background:'+(q<=2?'#fef2f2':'#fff')+';"><td style="padding:5px;border-bottom:1px solid #e2e8f0;"><b>'+x.name+'</b><br><span style="font-size:10px;color:#64748b;">'+(x.category||'General')+(q<=2?' • ⚠️ LOW':'')+'</span></td>'+
