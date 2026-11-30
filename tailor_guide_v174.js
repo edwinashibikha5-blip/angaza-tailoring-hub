@@ -1,3 +1,11 @@
+window.angazaEstimateFromHW=function(){
+  var h=parseFloat((document.getElementById('v184-h')||{}).value)||163;
+  var w=parseFloat((document.getElementById('v184-w')||{}).value)||62;
+  var bmi=w/Math.pow(h/100,2),idx=2;
+  if(bmi<19.5)idx=0;else if(bmi<21.5)idx=1;else if(bmi<24)idx=2;else if(bmi<27)idx=3;else if(bmi<30.5)idx=4;else if(bmi<34)idx=5;else idx=6;
+  angazaApplySize(idx);
+  alert('Estimated '+window._v174Data.SIZES[idx].k+' (BMI '+bmi.toFixed(1)+') — measurements filled!');
+};
 (function(){
   window._v175Guide=true;
   var SIZES=[
@@ -97,7 +105,7 @@
     var bar=document.createElement('div');bar.id='v174-size-bar';
     bar.style='margin:6px 0 8px;padding:8px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);border-radius:10px;';
     var btns=D.SIZES.map(function(s,i){return '<button type="button" onclick="angazaApplySize('+i+')" style="margin:2px;padding:3px 6px;font-size:10px;border-radius:5px;border:1px solid #888;background:#fff;color:#111;font-weight:600;">'+s.k+'</button>';}).join('');
-    bar.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;">Presets (Women / Men / Kids):</span><button type="button" onclick="angazaOpenTailorStudio()" style="padding:4px 8px;font-size:11px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:700;">📐 Manual & Styles</button></div><div>'+btns+'</div>';
+    bar.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;">Presets (Women / Men / Kids):</span><button type="button" onclick="angazaOpenTailorStudio()" style="padding:4px 8px;font-size:11px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:700;">📐 Manual & Styles</button></div><div>'+btns+'</div><div style="margin-top:5px;padding-top:5px;border-top:1px dashed #cbd5e1;font-size:11px;"><b>No Tape? Estimate Size:</b> <input id="v184-h" type="number" placeholder="Ht cm (163)" style="width:27%;padding:3px;"> <input id="v184-w" type="number" placeholder="Wt kg (62)" style="width:27%;padding:3px;"> <button type="button" onclick="angazaEstimateFromHW()" style="padding:3px 7px;background:#0f172a;color:#facc15;border:none;border-radius:5px;font-weight:bold;">Estimate</button></div>';
     chest.parentNode.insertBefore(bar,chest);
   }
   var _t=setInterval(function(){mountBar();if(document.querySelector("[id^=v174-],[id^=v176-]"))clearInterval(_t);},1200);
