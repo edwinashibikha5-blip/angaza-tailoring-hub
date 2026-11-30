@@ -102,3 +102,16 @@
   }
   setInterval(scanDrawers,1100);
 })();
+
+window.angazaInternalCuttingSlip=function(){
+  var card=document.getElementById('v214-calc-cli').closest('div').parentElement;
+  var inps=card.querySelectorAll('input[type="number"]');
+  var b=parseFloat(inps[0]&&inps[0].value)||36,w=parseFloat(inps[1]&&inps[1].value)||29,h=parseFloat(inps[2]&&inps[2].value)||39,len=parseFloat(inps[5]&&inps[5].value)||54;
+  var sel=document.getElementById('v214-calc-cli');
+  var nm=(sel&&sel.selectedIndex>0)?sel.options[sel.selectedIndex].text.split('(')[0].trim():'Walk-in Outfit';
+  var stk=(window.AngazaBus?window.AngazaBus.snapshot().stock:[]);
+  var low=stk.filter(function(x){return (Number(x.qty??x.count??x.quantity??x.stock??0)||0)<=2;}).map(function(x){return x.name;});
+  var box=document.getElementById('v215-bench-out');
+  if(!box){box=document.createElement('div');box.id='v215-bench-out';box.style='margin-top:6px;padding:7px;background:#eff6ff;border:1px solid #93c5fd;border-radius:7px;font-size:11px;';card.appendChild(box);}
+  box.innerHTML='<b>✂️ Naomi Internal Cutting Slip ('+nm+'):</b><br>• <b>Chalk Marks:</b> 1/4 Bust <b>'+(b/4+1).toFixed(1)+'"</b> | 1/4 Waist <b>'+(w/4+1.25).toFixed(1)+'"</b> | 1/4 Hips <b>'+(h/4+1).toFixed(1)+'"</b> | Cut Len <b>'+(len+2)+'"</b><br>• <b>Bench Stock Check:</b> '+(low.length?'⚠️ Low on shelf: '+low.slice(0,3).join(', '):'✅ Zips, thread & lining ready on shelf')+'<br><button type="button" onclick="var d=JSON.parse(localStorage.getItem(\'angaza_v198_daily_board\')||\'{}\');d.dt=new Date().toISOString().slice(0,10);d.q1=\'Cut: '+nm.replace(/'/g,'')+' ('+b+'/'+w+'/'+h+')\';localStorage.setItem(\'angaza_v198_daily_board\',JSON.stringify(d));if(window.AngazaBus)window.AngazaBus.emit(\'daily\');this.textContent=\'✅ Sent to Morning Cutting Queue\';" style="margin-top:4px;padding:4px 8px;background:#0f766e;color:#fff;border:none;border-radius:5px;font-size:10px;font-weight:bold;">📌 Pin to Morning Cutting Queue</button>';
+};
