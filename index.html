@@ -23,7 +23,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
 if(location.search.includes('v=')){try{history.replaceState(null,'',location.pathname);}catch(e){}}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{});}
 </script>
-<style id="v223-clean-home">
+<style id="v224-clean-home">
 #shop-overview-card > button:not([onclick*="toggle" i]),
 #shop-overview-card > div:not(#v212-unified-bar) button { display:none!important; }
 </style>
@@ -39,7 +39,7 @@ if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().cat
   
       <div class="header-bottom-actions">
         <label id="btn-quick-scan" style="display:none;" for="v124-global-scan-input" class="hdr-scan-btn" title="Scan Measurements" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">📷 Scan</label><input type="file" id="v124-global-scan-input" accept="image/*" capture="environment" style="display:none;" />
-        <button type="button" id="btn-sync-app" class="btn-sm" title="Refresh App" style="padding:4px 8px;font-size:.72rem;" onclick="(async function(b){b.textContent='⚡';try{if(!navigator.onLine){alert('Offline mode active: keeping your saved app & records safe.');return;}if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(e){}location.replace(location.pathname+'?v=219'+Date.now());})(this)">↻ v223</button>
+        <button type="button" id="btn-sync-app" class="btn-sm" title="Refresh App" style="padding:4px 8px;font-size:.72rem;" onclick="(async function(b){b.textContent='⚡';try{if(!navigator.onLine){alert('Offline mode active: keeping your saved app & records safe.');return;}if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(e){}location.replace(location.pathname+'?v=219'+Date.now());})(this)">↻ v224</button>
         <button type="button" id="btn-share-app" class="btn-gold" style="padding:4px 9px;font-size:.68rem;">Share</button>
       </div>
     </header>
@@ -2200,7 +2200,7 @@ if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().cat
 <script src="ai_studio_v201.js?v=219"></script>
 <script src="stock_manager_v210.js?v=219"></script>
 <script src="exclusive_scanners_v213.js?v=219"></script>
-  <script src="atelier_notebook_v223.js?v=220"></script>
+  <script src="atelier_notebook_v224.js?v=220"></script>
 
 <script>
 window.angazaHardRefresh = async function() {
@@ -2218,14 +2218,14 @@ window.angazaHardRefresh = async function() {
 };
 document.addEventListener('click', function(e) {
   const btn = e.target.closest('button, a, span');
-  if (btn && btn.textContent && btn.textContent.includes('v223')) {
+  if (btn && btn.textContent && btn.textContent.includes('v224')) {
     e.preventDefault();
     window.angazaHardRefresh();
   }
 }, true);
 </script>
 
-  <script src="atelier_location_v223.js?v=221"></script>
-  <script src="atelier_pulse_v223.js?v=222"></script>
+  <script src="atelier_location_v224.js?v=221"></script>
+  <script src="atelier_pulse_v224.js?v=222"></script>
 </body>
 </html>
