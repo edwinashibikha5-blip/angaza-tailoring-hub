@@ -16,19 +16,19 @@
 
   function styleExecutiveDashboard() {
     const card = document.getElementById('naomi-welcome-card') || Array.from(document.querySelectorAll('div, section')).find(el => (el.textContent || '').includes('Karibu, Naomi') && el.offsetHeight > 70 && el.offsetHeight < 320);
-    if (card && !document.getElementById('angaza-v226-naomi')) {
+    if (card && !document.getElementById('angaza-v227-naomi')) {
       card.style.cssText += ';padding:11px 13px !important;border-radius:16px !important;margin-bottom:9px !important;';
       const row = document.createElement('div');
-      row.id = 'angaza-v226-naomi';
+      row.id = 'angaza-v227-naomi';
       row.style.cssText = 'display:flex;align-items:center;gap:11px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,0.18);';
-      row.innerHTML = `<img src="naomi.jpg" alt="Naomi" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex-shrink:0;" onerror="this.style.display='none'"/><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:800;color:#fff;letter-spacing:-0.2px;">Naomi — Master Designer</div><div style="display:flex;align-items:center;gap:5px;margin-top:2px;"><span id="angaza-loc-txt" style="font-size:12px;color:#fde68a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${getLoc()}</span><button id="angaza-loc-btn" type="button" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;border-radius:6px;padding:1px 6px;font-size:10.5px;font-weight:700;flex-shrink:0;">✏️ Edit</button></div><div id="angaza-loc-box" style="display:none;margin-top:5px;"><div style="display:flex;gap:4px;"><input id="angaza-loc-in" type="text" value="${getLoc().replace(/"/g,'&quot;')}" style="flex:1;padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;color:#0f172a;background:#fff;"/><button id="angaza-loc-ok" type="button" style="background:#facc15;color:#0f172a;border:none;border-radius:6px;padding:4px 8px;font-weight:700;font-size:11.5px;">Save</button></div></div></div>`;
+      row.innerHTML = `<img src="naomi.jpg" alt="Naomi" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex-shrink:0;" onerror="this.style.display='none'"/><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:800;color:#fff;letter-spacing:-0.2px;">Naomi — Master Designer</div><div style="display:flex;align-items:center;gap:5px;margin-top:2px;"><span id="angaza-loc-txt" style="font-size:12px;color:#fde68a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${getLoc()}</span></div><div id="angaza-loc-box" style="display:none;margin-top:5px;"><div style="display:flex;gap:4px;"><input id="angaza-loc-in" type="text" value="${getLoc().replace(/"/g,'&quot;')}" style="flex:1;padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;color:#0f172a;background:#fff;"/><button id="angaza-loc-ok" type="button" style="background:#facc15;color:#0f172a;border:none;border-radius:6px;padding:4px 8px;font-weight:700;font-size:11.5px;">Save</button></div></div></div>`;
       card.insertBefore(row, card.firstChild);
-      document.getElementById('angaza-loc-btn').onclick = () => { const b = document.getElementById('angaza-loc-box'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+      let _lt; const _el = document.getElementById('angaza-loc-txt'); _el.onpointerdown = () => { _lt = setTimeout(() => { const b = document.getElementById('angaza-loc-box'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }, 1200); }; _el.onpointerup = _el.onpointerleave = () => clearTimeout(_lt);
       document.getElementById('angaza-loc-ok').onclick = () => { document.getElementById('angaza-loc-txt').textContent = setLoc(document.getElementById('angaza-loc-in').value); document.getElementById('angaza-loc-box').style.display = 'none'; };
     }
 
     let calc = Array.from(document.querySelectorAll('div, section')).find(el => (el.textContent || '').includes('Measurement &') && (el.textContent || '').includes('Material Calculator') && el.offsetHeight > 120 && el.offsetHeight < 520);
-    if (!calc || document.getElementById('angaza-v226-grid')) return;
+    if (!calc || document.getElementById('angaza-v227-grid')) return;
 
     const calcBody = document.createElement('div');
     calcBody.style.cssText = 'display:none;margin-top:9px;padding-top:9px;border-top:1px solid #e2e8f0;';
@@ -38,12 +38,12 @@
     const calcHdr = document.createElement('button');
     calcHdr.type = 'button';
     calcHdr.style.cssText = 'width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;border:none;padding:2px 0;font-size:13px;font-weight:800;color:#1e3a8a;text-align:left;';
-    calcHdr.innerHTML = '<span>📏 Quick Measurement &amp; Material Calculator</span><span id="angaza-v226-carr" style="font-size:11px;">▼</span>';
-    calcHdr.onclick = () => { const o = calcBody.style.display !== 'none'; calcBody.style.display = o ? 'none' : 'block'; document.getElementById('angaza-v226-carr').textContent = o ? '▼' : '▲'; };
+    calcHdr.innerHTML = '<span>📏 Quick Measurement &amp; Material Calculator</span><span id="angaza-v227-carr" style="font-size:11px;">▼</span>';
+    calcHdr.onclick = () => { const o = calcBody.style.display !== 'none'; calcBody.style.display = o ? 'none' : 'block'; document.getElementById('angaza-v227-carr').textContent = o ? '▼' : '▲'; };
     calc.appendChild(calcHdr); calc.appendChild(calcBody);
 
     const grid = document.createElement('div');
-    grid.id = 'angaza-v226-grid';
+    grid.id = 'angaza-v227-grid';
     grid.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0;';
     grid.innerHTML = `<button type="button" id="angaza-open-stock" style="background:#1e3a8a;color:#fff;border:none;border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 5px rgba(30,58,138,0.16);">🏪 Shop Stock &amp; CMT</button><button type="button" id="angaza-open-cat" style="background:#fff;color:#1e3a8a;border:1.5px solid #cbd5e1;border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:700;">👗 Designs &amp; Stock (29)</button>`;
     calc.parentNode.insertBefore(grid, calc);
@@ -60,7 +60,7 @@
 
     const anchor = nb || calc;
     const pulse = document.createElement('div');
-    pulse.id = 'angaza-v226-pulse';
+    pulse.id = 'angaza-v227-pulse';
     pulse.style.cssText = 'background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:11px 12px;margin:0 0 9px 0;box-shadow:0 1px 5px rgba(15,23,42,0.05);';
     pulse.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><span style="font-size:13.5px;font-weight:800;color:#1e3a8a;">✨ AI Atelier Pulse &amp; Fitting Queue</span><span style="font-size:10.5px;font-weight:700;background:#ede9fe;color:#5b21b6;padding:2px 7px;border-radius:999px;">Offline AI</span></div><div style="font-size:12px;line-height:1.4;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-bottom:8px;">✅ <b>19 Clients</b> • <b>2 Active Jobs</b> • <b>29 Stock Items</b> synced offline. Zero-KES Home summary active.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" data-tab="AI" style="background:#1e3a8a;color:#fff;border:none;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700;">✨ Open AI Studio</button><button type="button" data-tab="Clients" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700;">👥 Client Book (19)</button></div>`;
     anchor.parentNode.insertBefore(pulse, anchor.nextSibling);
@@ -69,11 +69,11 @@
     // Move italic daily quote from top welcome card down below AI Atelier Pulse
     if (card) {
       const quoteEl = Array.from(card.querySelectorAll('p, div, span')).find(el => el.children.length === 0 && (el.textContent || '').trim().startsWith('“'));
-      if (quoteEl && !document.getElementById('angaza-v226-quote')) {
+      if (quoteEl && !document.getElementById('angaza-v227-quote')) {
         const qText = quoteEl.textContent.trim();
         quoteEl.style.display = 'none';
         const qBox = document.createElement('div');
-        qBox.id = 'angaza-v226-quote';
+        qBox.id = 'angaza-v227-quote';
         qBox.style.cssText = 'background:linear-gradient(135deg,#312e81 0%,#4c1d95 100%);color:#f8fafc;border-radius:14px;padding:10px 13px;margin:0 0 86px 0;font-size:12px;font-style:italic;line-height:1.4;box-shadow:0 2px 6px rgba(49,46,129,0.16);';
         qBox.innerHTML = '<span style="font-style:normal;font-weight:800;color:#fde68a;font-size:11px;display:block;margin-bottom:2px;">✨ Daily Atelier Inspiration</span>' + qText;
         pulse.parentNode.insertBefore(qBox, pulse.nextSibling);
