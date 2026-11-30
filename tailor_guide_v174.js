@@ -58,12 +58,24 @@
 })();
 (function(){
   var D=window._v174Data;
-  window.angazaAddSpecNote=function(txt,el){var n=document.getElementById('cli-notes');if(n)n.value=(n.value?n.value+' | ':'')+txt;if(el){el.style.background='#dcfce7';el.style.borderColor='#16a34a';}}
-  window.angazaOpenTailorStudio=function(){
-    var old=document.getElementById('v174-studio-modal');if(old)old.remove();
-    var m=document.createElement('div');m.id='v174-studio-modal';
-    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:12px 10px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
-    var chip=function(arr,p,bg){return arr.map(function(x){return '<button type="button" onclick="angazaAddSpecNote(\''+p+x+'\')" style="margin:2px;padding:3px 6px;font-size:11px;border-radius:6px;border:1px solid #cbd5e1;background:'+bg+';">'+x+'</button>';}).join('');};
+  window.angazaAddSpecNote=function(txt,el){
+  var n=document.getElementById('cli-notes');
+  if(n)n.value=(n.value?n.value+' | ':'')+txt;
+  if(el){el.style.background='#dcfce7';el.style.borderColor='#16a34a';}
+  var box=document.getElementById('v180-spec-detail');
+  if(!box)return;
+  var tip='Cut on fold with 0.5" (1.2cm) seam allowance. Stay-stitch curve immediately so fabric does not stretch.';
+  if(/Sweetheart|Queen|Princess|Corset/i.test(txt))tip='Use medium-weight woven interfacing (stiff) on facing + boning/bra cups if strapless. Clip curves before turning.';
+  else if(/Off-Shoulder|Bardot|Cowl|Halter/i.test(txt))tip='Cut bias strip or elastic casing along top edge (minus 1.5" ease) so shoulder sits firmly without slipping.';
+  else if(/Mandarin|Collar|Placket/i.test(txt))tip='Interface both upper collar and collar stand; clip corners sharply and understitch seam allowance.';
+  else if(/Puff|Organza|Flutter|Leg-of-Mutton/i.test(txt))tip='Add 4"-6" extra width at sleeve cap for gathering; run two basting rows at 1/4" & 1/2" before pulling bobbin thread.';
+  else if(/Mermaid|Circle|Flare|Pleated/i.test(txt))tip='Allow fabric to hang 24 hrs before leveling hem; finish hem with horsehair braid or narrow rolled hem.';
+  else if(/Palazzo|Pant/i.test(txt))tip='Check crotch depth + 1.5" ease; reinforce inner thigh & crotch seam with double stitching.';
+  else if(/Zip|Button|Lace|Bow/i.test(txt))tip='Match 22" invisible zipper or covered pearl buttons; finish raw edges with overlock/French seam.';
+  box.style.display='block';
+  box.innerHTML='<b>✂️ Specifics — '+txt+':</b><br>'+tip+'<div style="color:#15803d;font-weight:bold;margin-top:3px;">✓ Added to Client Fit & Style Notes</div>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
     var yds='<b>Kenyan Fabric Estimator (60" Wide / 45" Narrow):</b><br>'+
       '• Pencil Skirt / Peplum Top: <b>1.5m</b> (60") / <b>2.0m</b> (45")<br>'+
       '• A-Line Knee Dress: <b>2.5m</b> (60") / <b>3.0m</b> (45")<br>'+
@@ -75,12 +87,11 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📐 Tailor Studio & Cutting Manual</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;margin:4px 0;">'+angazaPatternCalc()+'</pre>'+
       '<div style="background:#fffbeb;border:1px solid #fde68a;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;">'+yds+'</div>'+
-      '<div style="margin:5px 0;"><b>Front Necklines (tap to add):</b><br>'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
+      '<div id="v180-spec-detail" style="display:none;background:#ecfdf5;border:1px solid #10b981;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;"></div><div style="margin:5px 0;"><b>Front Necklines (tap for cutting specifics):</b><br>'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
       '<div style="margin:5px 0;"><b>Back & Sleeves:</b><br>'+chip(D.BACKS.concat(D.SLEEVES),'','#fefce8')+'</div>'+
       '<div style="margin:5px 0;"><b>Skirt / Bottom Cut:</b><br>'+chip(D.BOTTOMS,'Cut: ','#f0fdf4')+'</div>'+
       '<button type="button" onclick="angazaSendMeasureWA()" style="width:100%;margin-top:8px;padding:9px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold;">📲 Send 15-Point Self-Measure Guide (WA)</button></div>';
     document.body.appendChild(m);
-  };
   function mountBar(){
     var chest=document.getElementById('m-chest');if(!chest||document.getElementById('v174-size-bar'))return;
     var bar=document.createElement('div');bar.id='v174-size-bar';
