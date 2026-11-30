@@ -38,6 +38,16 @@
     if(startShut)el.classList.add('v194-shut');
   }
   function scanDrawers(){
+    var homeTab=document.getElementById('tab-orders');
+    if(homeTab){
+      Array.from(homeTab.querySelectorAll('div,section,form')).forEach(function(blk){
+        if(blk.dataset.v195Attached||blk.id==='v143-home-strip'||blk.id==='v208-home-live-summary'||blk.id==='shop-overview-card')return;
+        if(/Tailor Measurement & Material Calculator/i.test(blk.textContent||'')&&blk.querySelector('button')&&blk.offsetHeight>160&&blk.offsetHeight<460){
+          attachEl(blk,'📏 Quick Measurement & Material Calculator','',true);
+        }
+      });
+    }
+
     ['tab-repairs','tab-finance'].forEach(function(tid){
       var sec=document.getElementById(tid);if(!sec)return;
       if(tid==='tab-finance'){
