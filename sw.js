@@ -1,4 +1,4 @@
-const CACHE_NAME = 'angaza-hub-v174';
+const CACHE_NAME = 'angaza-hub-v175';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js',
   '/clients_seed.js',
   '/client_directory_v172.js', '/tailor_guide_v174.js', '/atelier_rates_v174.js', '/finance_books_v174.js', '/manifest.json'];

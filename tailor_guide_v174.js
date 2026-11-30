@@ -1,33 +1,38 @@
 (function(){
-  if(window._v174GuideLoaded)return;window._v174GuideLoaded=true;
+  window._v175Guide=true;
   var SIZES=[
-    {k:'UK6/XS',b:32,w:24.5,h:34.5,sh:13.5,nk:3},{k:'UK8/S',b:34,w:26.5,h:36.5,sh:14,nk:3.2},
-    {k:'UK10/M',b:36,w:28.5,h:38.5,sh:14.5,nk:3.3},{k:'UK12/L',b:38.8,w:31.3,h:41.5,sh:15,nk:3.5},
-    {k:'UK14/XL',b:42.8,w:36,h:46,sh:15.5,nk:3.8},{k:'UK16/2XL',b:45.3,w:38.3,h:48.5,sh:16.5,nk:4},
-    {k:'UK18/3XL',b:48,w:40,h:52,sh:17.5,nk:4.5}
+    {k:'W-UK6/XS',b:32,w:24.5,h:34.5,sh:13.5,nk:3,hl:15,bp:8.5,ub:27,ah:14.5},
+    {k:'W-UK8/S',b:34,w:26.5,h:36.5,sh:14,nk:3.2,hl:15.2,bp:9,ub:29,ah:15.5},
+    {k:'W-UK10/M',b:36,w:28.5,h:38.5,sh:14.5,nk:3.3,hl:15.5,bp:9.5,ub:31,ah:16.5},
+    {k:'W-UK12/L',b:38.8,w:31.3,h:41.5,sh:15,nk:3.5,hl:15.8,bp:10,ub:33.5,ah:17.5},
+    {k:'W-UK14/XL',b:42.8,w:36,h:46,sh:15.5,nk:3.8,hl:16,bp:10.5,ub:37,ah:18.5},
+    {k:'W-UK16/2XL',b:45.3,w:38.3,h:48.5,sh:16.5,nk:4,hl:16.2,bp:11,ub:39.5,ah:20},
+    {k:'W-UK18/3XL',b:48,w:40,h:52,sh:17.5,nk:4.5,hl:16.5,bp:11.5,ub:42,ah:21.5},
+    {k:'Men-M',b:38,w:32,h:39,sh:17,nk:15.5,hl:17.5,bp:0,ub:0,ah:19},
+    {k:'Men-L',b:41,w:35,h:42,sh:18,nk:16.5,hl:18,bp:0,ub:0,ah:20},
+    {k:'Men-XL',b:44,w:38,h:45,sh:19,nk:17.5,hl:18.5,bp:0,ub:0,ah:21},
+    {k:'Kid-6yr',b:25,w:22.5,h:26,sh:11,nk:11.5,hl:11,bp:0,ub:0,ah:12},
+    {k:'Kid-10yr',b:28.5,w:25,h:30,sh:12.5,nk:12.5,hl:13,bp:0,ub:0,ah:14},
+    {k:'Kid-14yr',b:33,w:27.5,h:35,sh:14,nk:14,hl:14.5,bp:0,ub:0,ah:16}
   ];
-  var NECKS=[
-    'Round (5x10cm / 2x4")','Square (6x10cm / 2.4x4")','Sweetheart (6x12cm / 2.4x4.7")',
-    'V-Neck (5x13cm / 2x5.1")','Deep V (5x13cm plunge)','Boat Neck (8x7cm / 3.1x2.8")',
-    'Keyhole (3x13cm / 1.2x5.1")','Princess (4x13cm / 1.6x5.1")','Queen Anne (5x13cm+stand)',
-    'Off-Shoulder / Bardot','Cold Shoulder','Cowl Drape (6cm)','Mandarin Collar (3x8cm)',
-    'Halter (4x12cm)','Asymmetric 1-Shoulder','Petal (7x9cm)','Placket Tunic (4x8cm)'
-  ];
-  var BACKS=['Deep U + Dori Tie','Big Statement Bow','Keyhole Back','Criss-Cross Straps','Button-Loop Back','Sheer Lace Illusion'];
-  var SLEEVES=['Organza Puff Sleeve','Flutter Ruffle','Long Fitted','3/4 Bell Sleeve','Sleeveless / Straps'];
-  window._v174Data={SIZES:SIZES,NECKS:NECKS,BACKS:BACKS,SLEEVES:SLEEVES};
+  var NECKS=['Round (5x10cm/2x4")','Square (6x10cm/2.4x4")','Sweetheart (6x12cm/2.4x4.7")','V-Neck (5x13cm/2x5.1")','Deep V Plunge','Boat (8x7cm/3.1x2.8")','Keyhole (3x13cm)','Princess (4x13cm)','Queen Anne + Stand','Off-Shoulder/Bardot','Cold Shoulder','Cowl Drape (6cm)','Mandarin Collar (3x8cm)','Halter (4x12cm)','Asymmetric 1-Shoulder','Petal (7x9cm)','Placket Tunic (4x8cm)','Shirt Collar','High Turtle Neck','U-Neck (3x12cm)'];
+  var BACKS=['Deep U + Dori Tie','Big Statement Bow','Keyhole Back','Criss-Cross Straps','Pearl Button Back','Sheer Lace Illusion','Corset Lace-Up','Invisible Zip Back'];
+  var SLEEVES=['Organza Puff','Flutter Ruffle','Long Fitted','3/4 Bell','Bishop Cuff','Cap Sleeve','Leg-of-Mutton','Sleeveless/Straps'];
+  var BOTTOMS=['Pencil Skirt + Slit','A-Line Flare','6-Panel Mermaid','360 Circle Gown','Peplum + Wrapper','Palazzo Wide Pant','Official Straight Pant','Pleated School Skirt'];
+  window._v174Data={SIZES:SIZES,NECKS:NECKS,BACKS:BACKS,SLEEVES:SLEEVES,BOTTOMS:BOTTOMS};
 })();
 (function(){
   var D=window._v174Data;
   window.angazaApplySize=function(idx){
     var s=D.SIZES[idx];if(!s)return;
     var u=(document.getElementById('cli-unit')||{}).value||'in';
-    var f=function(v){return u==='cm'?(v*2.54).toFixed(1):String(v);};
+    var f=function(v){return !v?'':(u==='cm'?(v*2.54).toFixed(1):String(v));};
     var set=function(i,v){var e=document.getElementById(i);if(e)e.value=v;};
     set('m-chest',f(s.b));set('m-waist',f(s.w));set('m-hips',f(s.h));
     set('m-shoulder',f(s.sh));set('m-neck',f(s.nk));
+    var extra='Preset '+s.k+' ('+u+'): HL='+f(s.hl)+', AH='+f(s.ah)+(s.bp?', BP='+f(s.bp)+', UB='+f(s.ub):'');
     var n=document.getElementById('cli-notes');
-    if(n)n.value=(n.value?n.value+' | ':'')+'Preset '+s.k+' ('+u+')';
+    if(n)n.value=(n.value?n.value+' | ':'')+extra;
   };
   window.angazaPatternCalc=function(){
     var b=parseFloat((document.getElementById('m-chest')||{}).value)||36;
@@ -35,52 +40,53 @@
     var sh=parseFloat((document.getElementById('m-shoulder')||{}).value)||14.5;
     var r=function(x){return x.toFixed(2)+'"';};
     return '8-POINT PATTERN DRAFT (Bust '+b+'"):\n'+
-      '1. Neck Width: '+r(nk/5)+' (or '+r(b/6)+')\n'+
-      '2. Front Neck Depth: '+r(nk/6)+' | Back: 1.00"\n'+
-      '3. Armhole Depth: '+r((b/6)+1.5)+' (Sh/2: '+r(sh/2)+')\n'+
-      '4. Bust Point (Sh-Nipple): '+r((b/4)+1)+'\n'+
-      '5. Half Bust Span: '+r((b/8)-1)+' (Full: '+r(((b/8)-1)*2)+')\n'+
-      '6. Sleeve Cap Height: '+r((b/12)+1)+'\n'+
-      '7. Across Front/Back: '+r(b/6)+'\n'+
-      '8. Waist Dart Length: 3.50" down from bust pt';
+      '1. Neck Width: '+r(nk/5)+' (or '+r(b/6)+') | Depth: '+r(nk/6)+' (Back 1")\n'+
+      '2. Armhole Depth: '+r((b/6)+1.5)+' (Sh/2: '+r(sh/2)+')\n'+
+      '3. Bust Point: '+r((b/4)+1)+' | Half Span: '+r((b/8)-1)+' (Full: '+r(((b/8)-1)*2)+')\n'+
+      '4. Sleeve Cap: '+r((b/12)+1)+' | Across Front/Back: '+r(b/6)+'\n'+
+      '5. Waist Dart: 3.5" below Bust Pt | Seam Allow: Side 1.5", Zip 1", Neck 0.5"\n'+
+      '6. Ease: Corset/Satin +0.5", Kitenge +1.5", Derah/Kaftan +5"';
   };
   window.angazaSendMeasureWA=function(){
-    var msg='*ANGAZA TAILORING HUB - SIRENDE*\n*Self-Measurement Guide (Inches):*\n'+
-      '1. Bust (fullest part)\n2. Underbust\n3. Natural Waist\n4. Hips (fullest part)\n'+
-      '5. Neck & Shoulder\n6. Blouse / Full Length\n7. Bicep, Armhole & Wrist\n'+
-      '8. Trouser: Crotch, Thigh, Knee, Calf, Ankle, Length\n'+
-      '_Tip: Stand straight, keep tape level & snug over light clothes._';
+    var msg='*ANGAZA TAILORING HUB - SIRENDE*\n*Complete Self-Measurement Guide (Inches):*\n'+
+      '1. Bust (fullest) & Underbust\n2. Natural Waist & Half-Length (shoulder to waist)\n'+
+      '3. Hips (fullest part)\n4. Neck & Shoulder (tip to tip)\n5. Full Gown/Blouse Length\n'+
+      '6. Bicep, Armhole, Sleeve Len & Wrist\n7. Trousers: Crotch, Thigh, Knee, Calf, Ankle, Outseam\n'+
+      '_Stand straight, keep tape level & comfortably snug over light clothes._';
     window.open('https://wa.me');
   };
 })();
 (function(){
   var D=window._v174Data;
-  window.angazaAddSpecNote=function(txt){
-    var n=document.getElementById('cli-notes');if(!n)return;
-    n.value=(n.value?n.value+' | ':'')+txt;
-  };
+  window.angazaAddSpecNote=function(txt){var n=document.getElementById('cli-notes');if(n)n.value=(n.value?n.value+' | ':'')+txt;};
   window.angazaOpenTailorStudio=function(){
     var old=document.getElementById('v174-studio-modal');if(old)old.remove();
     var m=document.createElement('div');m.id='v174-studio-modal';
-    m.style='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;';
-    var nOpts=D.NECKS.map(function(x){return '<button type="button" onclick="angazaAddSpecNote(\'Neck: '+x+'\')" style="margin:2px;padding:4px 7px;font-size:11px;border-radius:6px;border:1px solid #ccc;background:#f8f9fa;">'+x+'</button>';}).join('');
-    var bOpts=D.BACKS.concat(D.SLEEVES).map(function(x){return '<button type="button" onclick="angazaAddSpecNote(\''+x+'\')" style="margin:2px;padding:4px 7px;font-size:11px;border-radius:6px;border:1px solid #d4af37;background:#fffdf5;">'+x+'</button>';}).join('');
-    m.innerHTML='<div style="background:#fff;color:#111;max-width:440px;width:100%;max-height:86vh;overflow-y:auto;border-radius:14px;padding:14px;font-family:sans-serif;">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>📐 Tailor Studio & Cutting Guide</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
-      '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;">'+angazaPatternCalc()+'</pre>'+
-      '<div style="font-size:12px;margin:8px 0;"><b>Bridal Satin / Kitenge Estimator:</b><br>UK 6-10: <b>3.0m</b> | UK 12-14: <b>3.5m</b> | UK 16+: <b>4.0m+</b> (+10% gathers/peplum)</div>'+
-      '<div style="font-size:12px;margin:6px 0;"><b>Tap Neckline (adds to Notes):</b><br>'+nOpts+'</div>'+
-      '<div style="font-size:12px;margin:6px 0;"><b>Tap Back / Sleeve (adds to Notes):</b><br>'+bOpts+'</div>'+
+    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;';
+    var chip=function(arr,p,bg){return arr.map(function(x){return '<button type="button" onclick="angazaAddSpecNote(\''+p+x+'\')" style="margin:2px;padding:3px 6px;font-size:11px;border-radius:6px;border:1px solid #cbd5e1;background:'+bg+';">'+x+'</button>';}).join('');};
+    var yds='<b>Kenyan Fabric Estimator (60" Wide / 45" Narrow):</b><br>'+
+      '• Pencil Skirt / Peplum Top: <b>1.5m</b> (60") / <b>2.0m</b> (45")<br>'+
+      '• A-Line Knee Dress: <b>2.5m</b> (60") / <b>3.0m</b> (45")<br>'+
+      '• Bridal Satin / Maxi Gown: <b>3.5m</b> (60") / <b>4.5m</b> (45") + 3m lining<br>'+
+      '• 360° Circle / Mermaid Gown: <b>5.0m–6.0m</b> + 2m horsehair braid<br>'+
+      '• 1 Full Kitenge Piece (6 Yds = 5.48m): 1 Maxi + Headwrap OR 2-Pc Set<br>'+
+      '• Men Vitenge Shirt: <b>1.8m</b> | School Uniform Tunic/Pant: <b>1.5m–2.0m</b>';
+    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📐 Tailor Studio & Cutting Manual</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
+      '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;margin:4px 0;">'+angazaPatternCalc()+'</pre>'+
+      '<div style="background:#fffbeb;border:1px solid #fde68a;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;">'+yds+'</div>'+
+      '<div style="margin:5px 0;"><b>Front Necklines (tap to add):</b><br>'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
+      '<div style="margin:5px 0;"><b>Back & Sleeves:</b><br>'+chip(D.BACKS.concat(D.SLEEVES),'','#fefce8')+'</div>'+
+      '<div style="margin:5px 0;"><b>Skirt / Bottom Cut:</b><br>'+chip(D.BOTTOMS,'Cut: ','#f0fdf4')+'</div>'+
       '<button type="button" onclick="angazaSendMeasureWA()" style="width:100%;margin-top:8px;padding:9px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold;">📲 Send 15-Point Self-Measure Guide (WA)</button></div>';
     document.body.appendChild(m);
   };
   function mountBar(){
-    var chest=document.getElementById('m-chest');
-    if(!chest||document.getElementById('v174-size-bar'))return;
+    var chest=document.getElementById('m-chest');if(!chest||document.getElementById('v174-size-bar'))return;
     var bar=document.createElement('div');bar.id='v174-size-bar';
     bar.style='margin:6px 0 8px;padding:8px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);border-radius:10px;';
-    var btns=D.SIZES.map(function(s,i){return '<button type="button" onclick="angazaApplySize('+i+')" style="margin:2px;padding:4px 6px;font-size:11px;border-radius:6px;border:1px solid #888;background:#fff;color:#111;font-weight:600;">'+s.k+'</button>';}).join('');
-    bar.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;">1-Tap Size Preset (in/cm):</span><button type="button" onclick="angazaOpenTailorStudio()" style="padding:4px 8px;font-size:11px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:700;">📐 Studio & Necklines</button></div><div>'+btns+'</div>';
+    var btns=D.SIZES.map(function(s,i){return '<button type="button" onclick="angazaApplySize('+i+')" style="margin:2px;padding:3px 6px;font-size:10px;border-radius:5px;border:1px solid #888;background:#fff;color:#111;font-weight:600;">'+s.k+'</button>';}).join('');
+    bar.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;">Presets (Women / Men / Kids):</span><button type="button" onclick="angazaOpenTailorStudio()" style="padding:4px 8px;font-size:11px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:700;">📐 Manual & Styles</button></div><div>'+btns+'</div>';
     chest.parentNode.insertBefore(bar,chest);
   }
   setInterval(mountBar,1200);
