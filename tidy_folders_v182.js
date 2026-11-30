@@ -9,8 +9,7 @@
     el.innerHTML='<details class="v182-fold"><summary><span>'+title+'</span>'+btnHtml+'</summary><div class="v182-in">'+inner+'</div></details>';
   }
   function tidyLists(){
-    wrapBar('v174-size-bar','📏 Standard Size Presets','<button type="button" onclick="event.stopPropagation();angazaOpenTailorStudio()" style="padding:3px 7px;font-size:10px;border-radius:5px;border:none;background:#1e293b;color:#fff;">📐 Manual</button>');
-    wrapBar('v176-fit-box','📋 Extra Fit & Lower-Body','<button type="button" onclick="event.stopPropagation();angazaOpenWorkflow()" style="padding:3px 7px;font-size:10px;border-radius:5px;border:none;background:#0369a1;color:#fff;">📋 Orders</button>');
+        wrapBar('v176-fit-box','📋 Extra Fit & Lower-Body','<button type="button" onclick="event.stopPropagation();angazaOpenWorkflow()" style="padding:3px 7px;font-size:10px;border-radius:5px;border:none;background:#0369a1;color:#fff;">📋 Orders</button>');
     ['#tab-repairs ul','#tab-catalog ul','[id*="repair" i] ul','[id*="catalog" i] ul'].forEach(function(sel){
       document.querySelectorAll(sel).forEach(function(ul){
         if(ul.dataset.v182||ul.children.length<5)return;ul.dataset.v182='1';
