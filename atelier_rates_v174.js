@@ -60,8 +60,8 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>🏷️ Kenyan Rate Card, Needles & Zips</b><button onclick="document.getElementById(\'v174-rate-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<div id="v174-quote-box" style="background:#f8fafc;border:1px dashed #94a3b8;padding:8px;border-radius:8px;margin-bottom:6px;">Tap items below to build a KES quote...</div>'+
       '<div style="display:flex;gap:6px;margin-bottom:8px;"><button type="button" onclick="angazaSendQuoteWA(false)" style="flex:2;padding:7px;background:#16a34a;color:#fff;border:none;border-radius:7px;font-weight:bold;font-size:11px;">📲 Send Quote (WA)</button><button type="button" onclick="angazaSendQuoteWA(true)" style="flex:2;padding:7px;background:#0284c7;color:#fff;border:none;border-radius:7px;font-weight:bold;font-size:11px;">📋 Full Menu (WA)</button><button type="button" onclick="angazaClearQuote()" style="flex:1;padding:7px;background:#e2e8f0;border:none;border-radius:7px;font-size:11px;">Clear</button></div>'+
-      '<details class="v182-fold"><summary>Custom Stitching & Add-Ons (KES):</summary><div class="v182-in">'+mk(R.STITCH,'#fff')+'</div>'+
-      '<details class="v182-fold"><summary>4-Category Alterations & Repairs (KES):</summary><div class="v182-in">'+mk(R.ALTER,'#fffbeb')+'</div>'+
+      '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>Custom Stitching & Add-Ons (KES):</b><br>'+mk(R.STITCH,'#fff')+'</div>'+
+      '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>4-Category Alterations & Repairs (KES):</b><br>'+mk(R.ALTER,'#fffbeb')+'</div>'+
       '<div style="font-size:11px;background:#f1f5f9;padding:8px;border-radius:8px;margin-top:6px;"><b>Needles:</b><br>'+R.NEEDLES.join('<br>')+'<br><b>10 Zippers:</b> '+R.ZIPS.join(' | ')+'<br><b>'+R.FIXES+'</b></div></div>';
     document.body.appendChild(m);
   };

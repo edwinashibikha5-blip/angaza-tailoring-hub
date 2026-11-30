@@ -26,7 +26,7 @@ window.angazaFilterDir=function(q){
     body.appendChild(srch);
     rows.forEach(function(r){body.appendChild(r);});
     dir.appendChild(hdr);dir.appendChild(body);
-    clearInterval(t);
+    
   },800);
 })();
 window.angazaEditClient=function(id){
