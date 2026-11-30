@@ -1,7 +1,7 @@
-const CACHE_NAME = 'angaza-hub-v175';
+const CACHE_NAME = 'angaza-hub-v176';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js',
   '/clients_seed.js',
-  '/client_directory_v172.js', '/tailor_guide_v174.js', '/atelier_rates_v174.js', '/finance_books_v174.js', '/manifest.json'];
+  '/client_directory_v172.js', '/tailor_guide_v174.js', '/atelier_rates_v174.js', '/finance_books_v174.js', '/atelier_workflow_v176.js', '/manifest.json'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.allSettled(SHELL.map((u) => fetch(u, { cache: 'no-store' }).then((r) => r.ok && c.put(u, r))))));

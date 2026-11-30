@@ -7,7 +7,7 @@
     ['Ladies 2-Pc Office Suit',2500],['Bridesmaid Satin Gown',2500],['Bridal Wedding Gown',4500],
     ['Men Vitenge Shirt',900],['Men Kaunda Suit',2200],['Men Tailored Trouser',900],
     ['School Primary Tunic',600],['School Skirt / Trouser',700],['Kids Party Frock',700],
-    ['+ Custom Neck/Back',200],['+ Can-Can Net Volume',500],['+ Thread Piping',150],['+ Beading/Embroidery',1000]
+    ['+ Custom Neck/Back',200],['+ Can-Can Net Volume',500],['+ Thread Piping',150],['+ Beading/Embroidery',1000],['⚡ Express Urgent (+30% avg)',450]
   ];
   var ALTER=[
     ['Women: Skirt/Dress Hem',200],['Women: Waist In/Out',250],['Women: Invisible Zip',300],

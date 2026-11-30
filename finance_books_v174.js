@@ -50,7 +50,9 @@
     b.textContent='📒 Open Sales Goal, Cashbook & Margin Logs';
     b.style='width:100%;margin:8px 0;padding:10px;background:#0f172a;color:#facc15;border:1px solid #facc15;border-radius:10px;font-weight:bold;font-size:12px;';
     b.onclick=angazaOpenFinBooks;
-    fin.insertBefore(b,fin.firstChild);
+    var fBtn=document.createElement('button');fBtn.type='button';fBtn.textContent='🧵 Log Assistant Tailor (Fundi) Piece-Work';fBtn.style='width:100%;margin-bottom:6px;padding:8px;background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;font-weight:bold;font-size:11px;';fBtn.onclick=angazaAddFundi;fin.insertBefore(fBtn,fin.firstChild);fin.insertBefore(b,fin.firstChild);
   }
   setInterval(mountFinBtn,1100);
 })();
+
+window.angazaAddFundi=function(){var n=prompt('Assistant Tailor (Fundi) Name:');if(!n)return;var amt=Number(prompt('Piece-Work Pay (KES):'))||0;var k='angaza_v176_fundi';var a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift({n:n,amt:amt,dt:new Date().toLocaleDateString()});localStorage.setItem(k,JSON.stringify(a));alert('Saved: '+n+' - KES '+amt);};
