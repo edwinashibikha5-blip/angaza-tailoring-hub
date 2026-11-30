@@ -94,7 +94,7 @@ window.angazaEstimateFromHW=function(){
     m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;margin:auto 0;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📐 Tailor Studio & Cutting Manual</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;margin:4px 0;">'+angazaPatternCalc()+'</pre>'+
-      '<div style="background:#fffbeb;border:1px solid #fde68a;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;">'+yds+'</div>'+
+      '<details class="v186-acc"><summary>🧵 Kenyan Fabric Yardage (45" / 60" / Kitenge)</summary><div class="v186-body" style="font-size:11px;">'+yds+'</div></details>'+
       '<div id="v180-spec-detail" style="display:none;background:#ecfdf5;border:1px solid #10b981;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;"></div><div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>Front Necklines (tap for cutting specifics):</b><br>'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
       '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>Back & Sleeves:</b><br>'+chip(D.BACKS.concat(D.SLEEVES),'','#fefce8')+'</div>'+
       '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>Skirt / Bottom Cut:</b><br>'+chip(D.BOTTOMS,'Cut: ','#f0fdf4')+'</div>'+

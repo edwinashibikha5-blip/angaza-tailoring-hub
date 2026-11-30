@@ -35,12 +35,12 @@
     var adsH=W.STATUS_ADS.map(function(a,i){return '<button onclick="window.open(\'https://wa.me\'+encodeURIComponent(window._v176.STATUS_ADS['+i+']),\'_blank\')" style="margin:2px;padding:4px 7px;font-size:10px;border-radius:6px;border:1px solid #16a34a;background:#f0fdf4;">📲 Post Ad #'+(i+1)+'</button>';}).join('');
     m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;margin:auto 0;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📋 Orders, Rentals, Colors & WA Ads</b><button onclick="document.getElementById(\'v176-wf-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
-      '<div style="background:#f8fafc;padding:8px;border-radius:8px;margin-bottom:6px;"><b>1. Order Stage & Fitting Tracker:</b><br>'+
+      '<details class="v186-acc" open><summary>📦 1. Order Stage & Fitting Tracker:</summary><div class="v186-body">'+
       '<input id="wf-oc" placeholder="Client" style="width:30%;padding:3px;"> <input id="wf-ost" placeholder="Style" style="width:32%;padding:3px;"> <input id="wf-odue" type="date" style="width:25%;padding:2px;"> <select id="wf-odel" style="padding:3px;font-size:10px;margin-top:3px;"><option>Shop Pickup</option><option>Boda-Boda</option><option>Matatu Parcel</option></select> <button onclick="angazaAddOrder()" style="padding:3px 6px;background:#0284c7;color:#fff;border:none;border-radius:4px;">+</button>'+
-      '<div style="margin-top:4px;">'+ordH+'</div></div>'+
-      '<div style="background:#fffbeb;padding:8px;border-radius:8px;margin-bottom:6px;"><b>2. Bridal Gown & Can-Can Rentals:</b><br>'+
+      '<div style="margin-top:4px;">'+ordH+'</div></div></details>'+
+      '<details class="v186-acc"><summary>👰 2. Bridal Gown & Can-Can Rentals:</summary><div class="v186-body">'+
       '<input id="wf-rit" placeholder="Gown/Can-Can" style="width:34%;padding:3px;"> <input id="wf-rc" placeholder="Client" style="width:28%;padding:3px;"> <input id="wf-rret" type="date" style="width:26%;padding:2px;"> <button onclick="angazaAddRental()" style="padding:3px 6px;background:#d97706;color:#fff;border:none;border-radius:4px;">+</button>'+
-      '<div style="margin-top:4px;">'+renH+'</div></div>'+
+      '<div style="margin-top:4px;">'+renH+'</div></div></details>'+
       '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>3. Kenyan Wedding & Kitenge Color Pairs:</b><br>'+colH+'</div>'+
       '<div style="margin:6px 0;padding:6px;border:1px solid #e2e8f0;border-radius:8px;"><b>4. 1-Tap WhatsApp Status Marketing:</b><br>'+adsH+'</div></div>';
     document.body.appendChild(m);
