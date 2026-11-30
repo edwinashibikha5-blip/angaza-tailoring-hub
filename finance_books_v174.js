@@ -9,7 +9,7 @@
     var d=load(),v=vault(),orders=v.orders||[],reps=v.repairs||[],exps=v.expenses||[];
     var sales=0;orders.forEach(function(o){sales+=Number(o.paid||o.total||o.price||0);});
     reps.forEach(function(r){sales+=Number(r.paid||r.price||0);});
-    var spent=0;exps.forEach(function(e){spent+=Number(e.amount||e.cost||0);});
+    var spent=0;exps.forEach(function(e){spent+=Number(e.amount||e.cost||0);});(d.smsLogs||[]).forEach(function(s){if(s.dir==='IN')sales+=s.amt;else spent+=s.amt;});
     var pct=d.goal>0?Math.min(100,Math.round((sales/d.goal)*100)):0;
     var rem=Math.max(0,d.goal-sales);
     var bal=(Number(d.float)||0)+sales-spent;
@@ -50,9 +50,65 @@
     b.textContent='📒 Open Sales Goal, Cashbook & Margin Logs';
     b.style='width:100%;margin:8px 0;padding:10px;background:#0f172a;color:#facc15;border:1px solid #facc15;border-radius:10px;font-weight:bold;font-size:12px;';
     b.onclick=angazaOpenFinBooks;
-    var fBtn=document.createElement('button');fBtn.type='button';fBtn.textContent='🧵 Log Assistant Tailor (Fundi) Piece-Work';fBtn.style='width:100%;margin-bottom:6px;padding:8px;background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;font-weight:bold;font-size:11px;';fBtn.onclick=angazaAddFundi;fin.insertBefore(fBtn,fin.firstChild);fin.insertBefore(b,fin.firstChild);
+    var fBtn=document.createElement('button');fBtn.type='button';fBtn.textContent='🧵 Log Assistant Tailor (Fundi) Piece-Work';fBtn.style='width:100%;margin-bottom:6px;padding:8px;background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;font-weight:bold;font-size:11px;';fBtn.onclick=angazaAddFundi;fin.insertBefore(fBtn,fin.firstChild);var mBtn=document.createElement('button');mBtn.type='button';mBtn.textContent='📲 Paste M-Pesa / Airtel SMS (Auto-Log)';mBtn.style='width:100%;margin-bottom:6px;padding:9px;background:#15803d;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:12px;';mBtn.onclick=angazaLogSmsPrompt;fin.insertBefore(mBtn,fin.firstChild);fin.insertBefore(b,fin.firstChild);
   }
   setInterval(mountFinBtn,1100);
 })();
 
 window.angazaAddFundi=function(){var n=prompt('Assistant Tailor (Fundi) Name:');if(!n)return;var amt=Number(prompt('Piece-Work Pay (KES):'))||0;var k='angaza_v176_fundi';var a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift({n:n,amt:amt,dt:new Date().toLocaleDateString()});localStorage.setItem(k,JSON.stringify(a));alert('Saved: '+n+' - KES '+amt);};
+(function(){
+  var KEY='angaza_v174_finbooks';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{goal:50000,float:0,notes:'',margins:[],smsLogs:[]};}catch(e){return {goal:50000,float:0,notes:'',margins:[],smsLogs:[]};}}
+  function save(d){localStorage.setItem(KEY,JSON.stringify(d));}
+  window.angazaParseMpesaSMS=function(raw){
+    var txt=(raw||'').trim();if(!txt)return null;
+    var code=(txt.match(/^([A-Z0-9]{8,12})\s+Confirmed/i)||txt.match(/Ref[:\s]+([A-Z0-9]{8,12})/i)||['','SMS'])[1].toUpperCase();
+    var amtM=txt.match(/Ksh\s*([\d,]+(?:\.\d{1,2})?)/i)||txt.match(/KES\s*([\d,]+(?:\.\d{1,2})?)/i);
+    var amt=amtM?Math.round(parseFloat(amtM[1].replace(/,/g,''))):0;
+    if(!amt)return null;
+    var isIn=/received\s+Ksh|received\s+KES|credited/i.test(txt);
+    var partyM=txt.match(/(?:from|to)\s+([A-Z\s]{3,28}?)(?:\s+0\d{9}|\s+254\d{9}|\s+on\s+|\s+New|\.)/i);
+    var party=partyM?partyM[1].trim():(isIn?'Client Payment':'Shop Expense');
+    var ch=/airtel/i.test(txt)?'Airtel Money':'Pochi/M-Pesa';
+    return {code:code,amt:amt,dir:isIn?'IN':'OUT',party:party,ch:ch,dt:new Date().toLocaleDateString()};
+  };
+  window.angazaLogSmsPrompt=function(){
+    var raw=prompt('Paste M-Pesa / Pochi / Airtel confirmation SMS here:');
+    if(!raw)return;
+    var p=angazaParseMpesaSMS(raw);
+    if(!p){alert('Could not find a valid Ksh/KES amount in that message.');return;}
+    var d=load();if(!d.smsLogs)d.smsLogs=[];
+    if(p.code!=='SMS'&&d.smsLogs.some(function(x){return x.code===p.code;})){alert('Ref '+p.code+' is already logged!');return;}
+    d.smsLogs.unshift(p);save(d);
+    alert('Logged '+p.dir+' ('+p.ch+'): KES '+p.amt.toLocaleString()+' — '+p.party+' ['+p.code+']');
+    if(document.getElementById('v174-fin-modal'))angazaOpenFinBooks();
+  };
+})();
+(function(){
+  var KEY='angaza_v174_finbooks';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{goal:50000,float:0,notes:'',margins:[],smsLogs:[]};}catch(e){return {goal:50000,float:0,notes:'',margins:[],smsLogs:[]};}}
+  function save(d){localStorage.setItem(KEY,JSON.stringify(d));}
+  window.angazaParseMpesaSMS=function(raw){
+    var txt=(raw||'').trim();if(!txt)return null;
+    var code=(txt.match(/^([A-Z0-9]{8,12})\s+Confirmed/i)||txt.match(/Ref[:\s]+([A-Z0-9]{8,12})/i)||['','SMS'])[1].toUpperCase();
+    var amtM=txt.match(/Ksh\s*([\d,]+(?:\.\d{1,2})?)/i)||txt.match(/KES\s*([\d,]+(?:\.\d{1,2})?)/i);
+    var amt=amtM?Math.round(parseFloat(amtM[1].replace(/,/g,''))):0;
+    if(!amt)return null;
+    var isIn=/received\s+Ksh|received\s+KES|credited/i.test(txt);
+    var partyM=txt.match(/(?:from|to)\s+([A-Z\s]{3,28}?)(?:\s+0\d{9}|\s+254\d{9}|\s+on\s+|\s+New|\.)/i);
+    var party=partyM?partyM[1].trim():(isIn?'Client Payment':'Shop Expense');
+    var ch=/airtel/i.test(txt)?'Airtel Money':'Pochi/M-Pesa';
+    return {code:code,amt:amt,dir:isIn?'IN':'OUT',party:party,ch:ch,dt:new Date().toLocaleDateString()};
+  };
+  window.angazaLogSmsPrompt=function(){
+    var raw=prompt('Paste M-Pesa / Pochi / Airtel confirmation SMS here:');
+    if(!raw)return;
+    var p=angazaParseMpesaSMS(raw);
+    if(!p){alert('Could not find a valid Ksh/KES amount in that message.');return;}
+    var d=load();if(!d.smsLogs)d.smsLogs=[];
+    if(p.code!=='SMS'&&d.smsLogs.some(function(x){return x.code===p.code;})){alert('Ref '+p.code+' is already logged!');return;}
+    d.smsLogs.unshift(p);save(d);
+    alert('Logged '+p.dir+' ('+p.ch+'): KES '+p.amt.toLocaleString()+' — '+p.party+' ['+p.code+']');
+    if(document.getElementById('v174-fin-modal'))angazaOpenFinBooks();
+  };
+})();
