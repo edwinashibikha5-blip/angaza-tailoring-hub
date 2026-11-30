@@ -58,7 +58,7 @@
     var box=document.createElement('div');box.id='v176-fit-box';
     box.style='margin:6px 0;padding:8px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.35);border-radius:10px;font-size:11px;';
     var flds=['bicep','wrist','armhole','w2h','thigh','knee','calf','crotch','inseam'].map(function(k){return '<input id="fs-'+k+'" placeholder="'+k+'" style="width:30%;margin:2px;padding:3px;font-size:11px;border-radius:4px;border:1px solid #94a3b8;">';}).join('');
-    box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><b>📋 Extra Fit & Lower-Body Sheet:</b><button type="button" onclick="angazaOpenWorkflow()" style="padding:3px 7px;background:#0369a1;color:#fff;border:none;border-radius:6px;font-size:10px;font-weight:bold;">📋 Orders & Rentals</button></div>'+
+    box.innerHTML=''+
       '<div>'+flds+'</div><div style="margin-top:4px;"><select id="fs-fit" style="padding:3px;font-size:11px;"><option value="">Fit...</option><option>Snug Fit</option><option>Regular Fit</option><option>Loose Derah</option></select> '+
       '<select id="fs-fab" style="padding:3px;font-size:11px;"><option value="">Fabric...</option><option>Kitenge</option><option>Bridal Satin</option><option>School Twill</option><option>Linen/Cotton</option></select> '+
       '<select id="fs-pay" style="padding:3px;font-size:11px;"><option value="">Deposit...</option><option>50% Deposit Paid</option><option>Full Paid</option><option>Pay on Pickup</option></select> '+
