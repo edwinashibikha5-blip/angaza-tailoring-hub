@@ -1,3 +1,20 @@
+window.angazaEditClient=function(id){
+  var list=(typeof getClients==='function'?getClients():[]);
+  var c=list.find(function(x){return String(x.id)===String(id);});
+  if(!c)return;
+  var set=function(elId,val){var el=document.getElementById(elId);if(el&&val!==undefined)el.value=val;};
+  set('cli-name',c.name||'');set('cli-phone',c.phone||'');
+  set('cli-group',c.group||'Women');set('cli-unit',c.unit||'in');
+  var m=c.measurements||c.m||{};
+  set('m-chest',m.chest||m.bust||'');set('m-waist',m.waist||'');
+  set('m-hips',m.hips||'');set('m-shoulder',m.shoulder||'');
+  set('m-sleeve',m.sleeve||'');set('m-length',m.length||'');
+  set('m-outseam',m.outseam||'');set('m-neck',m.neck||'');
+  set('cli-notes',c.notes||'');
+  var md=document.getElementById('v172-cli-modal');if(md)md.remove();
+  var target=document.getElementById('m-chest');
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus();}
+};
 (function(){
   const KEY='angaza_atelier_vault_v2', BK='angaza_atelier_backup_latest';
   const getV=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}};
@@ -12,7 +29,7 @@
     if(typeof renderAll==='function') renderAll();
   };
 
-  window.angazaOpenClient = function(idx){
+  window.angazaOpenClient = function(idx){window._v172ActiveId=idx;
     const c=(getV().clients||[])[idx]; if(!c) return;
     let mBox=document.getElementById('v172-modal');
     if(!mBox){
@@ -31,7 +48,7 @@
       +(c.notes?'<div style="background:#fef9c3;color:#854d0e;padding:8px 10px;border-radius:8px;font-size:13px">📝 '+c.notes+'</div>':'')
       +'<div style="display:flex;gap:8px;margin-top:14px">'
       +'<button type="button" onclick="angazaDelClient('+idx+')" style="padding:10px 12px;border:none;border-radius:10px;background:#fee2e2;color:#b91c1c;font-weight:700">🗑️ Delete</button>'
-      +'<button type="button" onclick="document.getElementById(\'v172-modal\').remove();document.getElementById(\'m-chest\')?.scrollIntoView({behavior:\'smooth\'})" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:600">Edit</button>'
+      +'<button type="button" onclick="angazaEditClient(window._v172ActiveId)" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:600">Edit</button>'
       +'<button type="button" onclick="document.getElementById(\'v172-modal\').remove()" style="flex:1;padding:10px;border:none;border-radius:10px;background:#1e3a8a;color:#fff;font-weight:700">Done</button></div></div>';
   };
 
