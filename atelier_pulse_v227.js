@@ -85,3 +85,5 @@
   setTimeout(run, 180); setTimeout(run, 750);
   if (document.body) new MutationObserver(cleanHome).observe(document.body, { childList: true, subtree: true });
 })();
+
+setTimeout(() => document.querySelectorAll('div, span').forEach(el => { if (el.children.length === 0 && (el.textContent || '').trim() === 'Hire / Low') el.textContent = 'Due Soon / Low'; }), 400);
