@@ -10,6 +10,21 @@
     el.parentNode.insertBefore(d,el);d.querySelector('.v188-b').appendChild(el);
   }
   function runTidy(){
+    var onHome=!document.querySelector('[data-tab].active, .nav-btn.active')||/Home/i.test((document.querySelector('[data-tab].active, .nav-btn.active')||{}).textContent||'Home');
+    document.querySelectorAll('div').forEach(function(el){
+      if(el.children.length===2&&/Clients/.test(el.textContent)&&/Activity Trend/.test(el.textContent)&&el.offsetHeight<220){
+        if(onHome){
+          if(el.parentElement&&el.parentElement.classList.contains('v192-kpi-b')){
+            var det=el.parentElement.parentElement;det.parentNode.insertBefore(el,det);det.remove();
+          }
+        }else if(!el.parentElement||!el.parentElement.classList.contains('v192-kpi-b')){
+          var d=document.createElement('details');d.className='v188-d';
+          d.innerHTML='<summary><span>📊 Live Shop KPIs & Activity Trend</span></summary><div class="v188-b v192-kpi-b"></div>';
+          el.parentNode.insertBefore(d,el);d.querySelector('.v192-kpi-b').appendChild(el);
+        }
+      }
+    });
+
     var dir=document.getElementById('v128-cli-dir');
     if(dir&&dir.firstElementChild&&!dir.firstElementChild.classList.contains('v188-dir')){
       var kids=Array.from(dir.children);
