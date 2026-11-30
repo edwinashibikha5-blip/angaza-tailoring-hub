@@ -66,7 +66,7 @@
       });
     }
 
-    attachEl(document.getElementById('v128-cli-dir'),'📒 Saved Clients Directory','',true);
+    attachEl(document.getElementById('v200-ai-cli'),'✨ Angaza AI Tailor Companion','',true);attachEl(document.getElementById('v128-cli-dir'),'📒 Saved Clients Directory','',true);
     attachEl(document.getElementById('v174-size-bar'),'📏 Ruler Size Presets (W/M/K)','<button type="button" onclick="angazaOpenTailorStudio()" style="padding:3px 8px;font-size:10px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:bold;">📐 Manual</button>',true);
     attachEl(document.getElementById('v176-fit-box'),'📋 Extra Fit & Lower-Body','<button type="button" onclick="angazaOpenWorkflow()" style="padding:3px 8px;font-size:10px;border-radius:6px;border:none;background:#0369a1;color:#fff;font-weight:bold;">📋 Orders</button>',true);
     var chest=document.getElementById('m-chest');
