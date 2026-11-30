@@ -89,5 +89,5 @@
     bar.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;">Presets (Women / Men / Kids):</span><button type="button" onclick="angazaOpenTailorStudio()" style="padding:4px 8px;font-size:11px;border-radius:6px;border:none;background:#1e293b;color:#fff;font-weight:700;">📐 Manual & Styles</button></div><div>'+btns+'</div>';
     chest.parentNode.insertBefore(bar,chest);
   }
-  setInterval(mountBar,1200);
+  var _t=setInterval(function(){mountBar();if(document.querySelector("[id^=v174-],[id^=v176-]"))clearInterval(_t);},1200);
 })();

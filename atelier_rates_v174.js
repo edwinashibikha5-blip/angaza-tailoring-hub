@@ -73,5 +73,5 @@
     b.style='width:100%;margin:6px 0;padding:8px;background:#1e293b;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:12px;';
     b.onclick=angazaOpenRateGuide;host.insertBefore(b,host.firstChild);
   }
-  setInterval(mountRateBtn,1300);
+  var _t=setInterval(function(){mountRateBtn();if(document.querySelector("[id^=v174-],[id^=v176-]"))clearInterval(_t);},1300);
 })();

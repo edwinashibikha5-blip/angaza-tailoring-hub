@@ -65,5 +65,5 @@
       '<button type="button" onclick="angazaApplyFitSheet()" style="padding:3px 8px;background:#0f172a;color:#fff;border:none;border-radius:5px;font-weight:bold;">Add to Notes</button></div>';
     notes.parentNode.insertBefore(box,notes);
   }
-  setInterval(mountFitSheet,1250);
+  var _t=setInterval(function(){mountFitSheet();if(document.querySelector("[id^=v174-],[id^=v176-]"))clearInterval(_t);},1250);
 })();
