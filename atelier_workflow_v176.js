@@ -41,8 +41,8 @@
       '<div style="background:#fffbeb;padding:8px;border-radius:8px;margin-bottom:6px;"><b>2. Bridal Gown & Can-Can Rentals:</b><br>'+
       '<input id="wf-rit" placeholder="Gown/Can-Can" style="width:34%;padding:3px;"> <input id="wf-rc" placeholder="Client" style="width:28%;padding:3px;"> <input id="wf-rret" type="date" style="width:26%;padding:2px;"> <button onclick="angazaAddRental()" style="padding:3px 6px;background:#d97706;color:#fff;border:none;border-radius:4px;">+</button>'+
       '<div style="margin-top:4px;">'+renH+'</div></div>'+
-      '<div style="margin-bottom:6px;"><b>3. Kenyan Wedding & Kitenge Color Pairs:</b><br>'+colH+'</div>'+
-      '<div><b>4. 1-Tap WhatsApp Status Marketing:</b><br>'+adsH+'</div></div>';
+      '<details class="v182-fold"><summary>3. Kenyan Wedding & Kitenge Color Pairs:</summary><div class="v182-in">'+colH+'</div>'+
+      '<details class="v182-fold"><summary>4. 1-Tap WhatsApp Status Marketing:</summary><div class="v182-in">'+adsH+'</div></div>';
     document.body.appendChild(m);
   };
 })();

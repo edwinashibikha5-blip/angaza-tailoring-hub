@@ -87,9 +87,9 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📐 Tailor Studio & Cutting Manual</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;margin:4px 0;">'+angazaPatternCalc()+'</pre>'+
       '<div style="background:#fffbeb;border:1px solid #fde68a;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;">'+yds+'</div>'+
-      '<div id="v180-spec-detail" style="display:none;background:#ecfdf5;border:1px solid #10b981;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;"></div><div style="margin:5px 0;"><b>Front Necklines (tap for cutting specifics):</b><br>'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
-      '<div style="margin:5px 0;"><b>Back & Sleeves:</b><br>'+chip(D.BACKS.concat(D.SLEEVES),'','#fefce8')+'</div>'+
-      '<div style="margin:5px 0;"><b>Skirt / Bottom Cut:</b><br>'+chip(D.BOTTOMS,'Cut: ','#f0fdf4')+'</div>'+
+      '<div id="v180-spec-detail" style="display:none;background:#ecfdf5;border:1px solid #10b981;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;"></div><details class="v182-fold"><summary>Front Necklines (tap for cutting specifics):</summary><div class="v182-in">'+chip(D.NECKS,'Neck: ','#f8fafc')+'</div>'+
+      '<details class="v182-fold"><summary>Back & Sleeves:</summary><div class="v182-in">'+chip(D.BACKS.concat(D.SLEEVES),'','#fefce8')+'</div>'+
+      '<details class="v182-fold"><summary>Skirt / Bottom Cut:</summary><div class="v182-in">'+chip(D.BOTTOMS,'Cut: ','#f0fdf4')+'</div>'+
       '<button type="button" onclick="angazaSendMeasureWA()" style="width:100%;margin-top:8px;padding:9px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold;">📲 Send 15-Point Self-Measure Guide (WA)</button></div>';
     document.body.appendChild(m);
   function mountBar(){
