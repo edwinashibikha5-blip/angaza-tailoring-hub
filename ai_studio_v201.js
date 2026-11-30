@@ -19,7 +19,7 @@ window.angazaFabTip=function(){
     '.ai202-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(250,204,21,.4);color:#fef08a;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;margin-right:4px;}'+
     '.ai202-btn{padding:9px 8px;border:none;border-radius:9px;font-weight:700;font-size:11px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 2px rgba(0,0,0,.08);}';
   document.head.appendChild(st);
-  function getVault(){try{return JSON.parse(localStorage.getItem('angaza_atelier_vault_v2'))||{};}catch(e){return {};}}
+  function getVault(){if(window.AngazaBus){var s=window.AngazaBus.snapshot();return {clients:s.clients,orders:s.orders,repairs:s.repairs,shopItems:s.stock};}try{return JSON.parse(localStorage.getItem('angaza_atelier_vault_v2'))||JSON.parse(localStorage.getItem('angaza_atelier_backup_latest'))||{};}catch(e){return {};}}
   function getAllClients(){
     var v=getVault(),raw=(Array.isArray(v.clients)?v.clients:[]).concat(Array.isArray(window.ANGAZA_BOOK_CLIENTS)?window.ANGAZA_BOOK_CLIENTS:[]);
     var seen={},out=[];
@@ -139,3 +139,5 @@ window.angazaFabTip=function(){
   },true);
   setInterval(ensureAI,1100);
 })();
+
+if(window.AngazaBus){window.AngazaBus.subscribe(function(){if(typeof angazaRefreshAI==='function')angazaRefreshAI();});}
