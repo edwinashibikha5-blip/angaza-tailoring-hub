@@ -1,3 +1,14 @@
+window.angazaFabTip=function(){
+  var f=(document.getElementById('ai-fab-sel')||{}).value||'kit',el=document.getElementById('ai-fab-out');if(!el)return;
+  var map={
+    kit:'• <b>Needle:</b> #80/12 or #90/14 Universal | <b>Stitch:</b> 2.5mm<br>• <b>Shrinkage Alert:</b> Pre-soak in cold salted water 30 mins before cutting (shrinks 1"–1.5").',
+    sat:'• <b>Needle:</b> #70/10 Microtex/Sharp | <b>Stitch:</b> 2.2mm<br>• <b>Pro Tip:</b> Use tissue paper underneath to prevent puckering; fuse medium woven interfacing on bodice.',
+    org:'• <b>Needle:</b> #65/9 or #70/10 | <b>Stitch:</b> 2.0mm<br>• <b>Pro Tip:</b> Use French seams or narrow rolled hem; loosen top tension slightly.',
+    sch:'• <b>Needle:</b> #90/14 or #100/16 | <b>Stitch:</b> 2.8mm<br>• <b>Pro Tip:</b> Double-stitch crotch, pocket corners & zipper fly for heavy school wear.',
+    den:'• <b>Needle:</b> #100/16 or #110/18 Jeans | <b>Stitch:</b> 3.2mm<br>• <b>Pro Tip:</b> Hammer thick seam intersections flat before sewing so needles never snap.'
+  };
+  el.innerHTML=map[f]||map.kit;
+};
 (function(){
   if(window._v202AIStudio)return;window._v202AIStudio=true;
   var st=document.createElement('style');
@@ -69,6 +80,21 @@
       }else if(m==='wa'){
         var pitch='Habari *'+nm+'*! ✨ From *Angaza Tailoring Hub (Sirende)*: your measurements are saved & ready. We recommend a custom *'+g+'* tailored to your exact fit! Book a fitting or pay deposit via M-Pesa +254 725 240629 / Airtel +254 106 35228.';
         out.innerHTML='<b>📣 4. AI Client Pitch & Follow-Up ('+nm+'):</b><br><i>"'+pitch+'"</i><br><button type="button" onclick="window.open(\'https://wa.me\'+encodeURIComponent('+JSON.stringify(pitch)+'),\'_blank\')" style="margin-top:6px;padding:6px 9px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:bold;">📲 Send on WhatsApp</button>';
+      }else if(m==='load'){
+        var wf={orders:[]};try{wf=JSON.parse(localStorage.getItem('angaza_v176_workflow'))||wf;}catch(e){}
+        var ordCnt=(v.orders||[]).length+(wf.orders||[]).length,repCnt=(v.repairs||[]).length;
+        var hrs=(ordCnt*4.5)+(repCnt*0.75),days=Math.max(1,Math.ceil(hrs/7));
+        var risk=hrs>28?'🔴 HIGH LOAD — Apply +30% Rush Fee on new urgent orders!':(hrs>14?'🟡 BUSY — Book new fittings 4–5 days out.':'🟢 HEALTHY — Ready to accept new orders!');
+        out.innerHTML='<b>🗓️ 7. AI Workload & Bottleneck Predictor:</b><br>• <b>Active Queue:</b> '+ordCnt+' Custom Outfits + '+repCnt+' Repairs (~'+hrs.toFixed(1)+' bench hrs / ~'+days+' days)<br>• <b>Capacity Status:</b> '+risk+'<br>• <b>Smart Advice:</b> Batch-cut all morning orders together before switching machine thread colors.';
+      }else if(m==='draft'){
+        var qB=(b/4+1).toFixed(2),qW=(w/4+1.25).toFixed(2),qH=(h/4+1).toFixed(2),arm=(b/6+1.5).toFixed(2),dart=Math.max(0.75,((b-w)/8)).toFixed(2);
+        out.innerHTML='<b>✂️ 8. AI Pattern Drafting Math ('+nm+'):</b><br>• <b>Quarter Bust (+ease):</b> '+qB+'" ('+(qB*2.54).toFixed(1)+' cm) | <b>Quarter Waist (+dart):</b> '+qW+'"<br>• <b>Quarter Hips (+ease):</b> '+qH+'" ('+(qH*2.54).toFixed(1)+' cm)<br>• <b>Armhole Depth:</b> '+arm+'" | <b>Front/Back Dart Intake:</b> '+dart+'" each<br>• <b>Allowance Rule:</b> Add 0.5" neck/armhole, 1.0" side seams & 1.5" hem.';
+      }else if(m==='fab'){
+        out.innerHTML='<b>🧵 9. Fabric Shrinkage, Needle & Thread AI:</b><br>'+
+          '<select id="ai-fab-sel" onchange="angazaFabTip()" style="width:100%;padding:5px;margin:5px 0;font-size:11px;border-radius:6px;border:1px solid #cbd5e1;">'+
+          '<option value="kit">100% Cotton Kitenge / Vitenge</option><option value="sat">Bridal Duchess Satin / Silk</option><option value="org">Organza / Chiffon / Lace</option><option value="sch">School Uniform Twill / Tetron</option><option value="den">Heavy Denim / Bag Canvas</option></select>'+
+          '<div id="ai-fab-out"></div>';
+        angazaFabTip();
       }else if(m==='biz'){
         var pin=prompt('Enter Finance PIN to unlock AI Business Coach:');if(!pin)return;
         var fb={goal:50000,smsLogs:[]};try{fb=Object.assign(fb,JSON.parse(localStorage.getItem('angaza_v174_finbooks'))||{});}catch(e){}
