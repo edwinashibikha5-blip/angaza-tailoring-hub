@@ -54,9 +54,9 @@
   window.angazaOpenRateGuide=function(){
     var old=document.getElementById('v174-rate-modal');if(old)old.remove();
     var m=document.createElement('div');m.id='v174-rate-modal';
-    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;';
+    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:12px 10px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
     var mk=function(arr,bg){return arr.map(function(x){return '<button type="button" onclick="angazaAddQuoteItem(\''+x+'\','+x+')" style="margin:2px;padding:3px 6px;font-size:11px;border-radius:5px;border:1px solid #cbd5e1;background:'+bg+';">'+x+' <b>'+x+'</b></button>';}).join('');};
-    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
+    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;margin:auto 0;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>🏷️ Kenyan Rate Card, Needles & Zips</b><button onclick="document.getElementById(\'v174-rate-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<div id="v174-quote-box" style="background:#f8fafc;border:1px dashed #94a3b8;padding:8px;border-radius:8px;margin-bottom:6px;">Tap items below to build a KES quote...</div>'+
       '<div style="display:flex;gap:6px;margin-bottom:8px;"><button type="button" onclick="angazaSendQuoteWA(false)" style="flex:2;padding:7px;background:#16a34a;color:#fff;border:none;border-radius:7px;font-weight:bold;font-size:11px;">📲 Send Quote (WA)</button><button type="button" onclick="angazaSendQuoteWA(true)" style="flex:2;padding:7px;background:#0284c7;color:#fff;border:none;border-radius:7px;font-weight:bold;font-size:11px;">📋 Full Menu (WA)</button><button type="button" onclick="angazaClearQuote()" style="flex:1;padding:7px;background:#e2e8f0;border:none;border-radius:7px;font-size:11px;">Clear</button></div>'+

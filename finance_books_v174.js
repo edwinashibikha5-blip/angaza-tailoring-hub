@@ -14,8 +14,8 @@
     var rem=Math.max(0,d.goal-sales);
     var bal=(Number(d.float)||0)+sales-spent;
     var m=document.createElement('div');m.id='v174-fin-modal';
-    m.style='position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;';
-    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
+    m.style='position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:12px 10px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
+    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;margin:auto 0;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>📒 Angaza Business Books (KES)</b><button onclick="document.getElementById(\'v174-fin-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<div style="background:#f0fdf4;border:1px solid #86efac;padding:8px;border-radius:8px;margin-bottom:8px;">'+
       '<b>1. Monthly Sales Goal & Progress</b><br>Target: KES <input id="v174-goal" type="number" value="'+d.goal+'" style="width:90px;padding:2px;"> '+

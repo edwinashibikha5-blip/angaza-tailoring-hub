@@ -58,11 +58,11 @@
 })();
 (function(){
   var D=window._v174Data;
-  window.angazaAddSpecNote=function(txt){var n=document.getElementById('cli-notes');if(n)n.value=(n.value?n.value+' | ':'')+txt;};
+  window.angazaAddSpecNote=function(txt,el){var n=document.getElementById('cli-notes');if(n)n.value=(n.value?n.value+' | ':'')+txt;if(el){el.style.background='#dcfce7';el.style.borderColor='#16a34a';}}
   window.angazaOpenTailorStudio=function(){
     var old=document.getElementById('v174-studio-modal');if(old)old.remove();
     var m=document.createElement('div');m.id='v174-studio-modal';
-    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;';
+    m.style='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:12px 10px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
     var chip=function(arr,p,bg){return arr.map(function(x){return '<button type="button" onclick="angazaAddSpecNote(\''+p+x+'\')" style="margin:2px;padding:3px 6px;font-size:11px;border-radius:6px;border:1px solid #cbd5e1;background:'+bg+';">'+x+'</button>';}).join('');};
     var yds='<b>Kenyan Fabric Estimator (60" Wide / 45" Narrow):</b><br>'+
       '• Pencil Skirt / Peplum Top: <b>1.5m</b> (60") / <b>2.0m</b> (45")<br>'+
@@ -71,7 +71,7 @@
       '• 360° Circle / Mermaid Gown: <b>5.0m–6.0m</b> + 2m horsehair braid<br>'+
       '• 1 Full Kitenge Piece (6 Yds = 5.48m): 1 Maxi + Headwrap OR 2-Pc Set<br>'+
       '• Men Vitenge Shirt: <b>1.8m</b> | School Uniform Tunic/Pant: <b>1.5m–2.0m</b>';
-    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
+    m.innerHTML='<div style="background:#fff;color:#111;max-width:460px;width:100%;margin:auto 0;border-radius:14px;padding:14px;font-family:sans-serif;font-size:12px;">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b>📐 Tailor Studio & Cutting Manual</b><button onclick="document.getElementById(\'v174-studio-modal\').remove()" style="border:none;background:#eee;padding:4px 10px;border-radius:8px;font-weight:bold;">✕</button></div>'+
       '<pre style="background:#f1f5f9;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap;margin:4px 0;">'+angazaPatternCalc()+'</pre>'+
       '<div style="background:#fffbeb;border:1px solid #fde68a;padding:8px;border-radius:8px;margin:6px 0;font-size:11px;">'+yds+'</div>'+
