@@ -38,6 +38,23 @@
     if(startShut)el.classList.add('v194-shut');
   }
   function scanDrawers(){
+    ['tab-repairs','tab-finance'].forEach(function(tid){
+      var sec=document.getElementById(tid);if(!sec)return;
+      if(tid==='tab-finance'){
+        var pwd=sec.querySelector('input[type="password"]');
+        if(pwd&&pwd.offsetParent!==null)return;
+      }
+      Array.from(sec.children).forEach(function(blk,idx){
+        if(blk.dataset.v195Attached||blk.classList.contains('v194-bar')||blk.tagName==='STYLE'||blk.tagName==='SCRIPT'||blk.tagName==='BUTTON')return;
+        if(blk.querySelector('input[type="password"]'))return;
+        var hd=blk.querySelector('h2,h3,h4,.card-title,.section-title,b,strong');
+        var lbl=hd?(hd.textContent||'').trim().slice(0,38):((tid==='tab-repairs'?'Repairs Section #':'Finance Section #')+(idx+1));
+        if(!lbl)lbl=(tid==='tab-repairs'?'Repairs Section #':'Finance Section #')+(idx+1);
+        var openFirst=(tid==='tab-repairs'&&idx===0);
+        attachEl(blk,'📂 '+lbl,'',!openFirst);
+      });
+    });
+
     var gal=document.getElementById('tab-gallery');
     if(gal){
       Array.from(gal.children).forEach(function(blk,idx){

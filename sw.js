@@ -1,4 +1,4 @@
-const CACHE_NAME = 'angaza-hub-v198';
+const CACHE_NAME = 'angaza-hub-v199';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/clients_seed.js', '/client_directory_v172.js', '/tailor_guide_v174.js', '/atelier_rates_v174.js', '/finance_books_v174.js', '/atelier_workflow_v176.js', '/tidy_folders_v182.js', '/daily_board_v198.js', '/manifest.json'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
