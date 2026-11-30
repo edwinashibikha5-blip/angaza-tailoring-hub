@@ -24,9 +24,7 @@
     var card=document.getElementById('naomi-welcome-card');if(!card)return;
     var box=document.getElementById('v216-avatar-wrap');
     if(!box){box=document.createElement('div');box.id='v216-avatar-wrap';box.style='display:flex;align-items:center;gap:10px;margin-bottom:6px;';card.insertBefore(box,card.firstChild);}
-    var src=localStorage.getItem(AKEY)||'';
-    box.innerHTML=(src?'<img src="'+src+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #facc15;">':'<div style="width:52px;height:52px;border-radius:50%;background:#1e3a8a;color:#facc15;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;border:2px solid #facc15;">N</div>')+
-      '<div style="flex:1;"><div style="font-weight:800;font-size:13px;">Naomi — Master Designer</div><label style="display:inline-block;margin-top:3px;padding:3px 8px;background:#1e3a8a;color:#fff;border-radius:6px;font-size:10px;font-weight:bold;cursor:pointer;">📷 Set Photo<input type="file" accept="image/*" onchange="angazaPickNaomiPhoto(this)" style="display:none;"></label></div>';
+    box.innerHTML='<img src="naomi.jpg?v=219" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #facc15;box-shadow:0 2px 6px rgba(0,0,0,.25);"><div style="flex:1;"><div style="font-weight:800;font-size:14px;color:#fff;">Naomi — Master Designer</div><div style="font-size:10px;color:#fde047;">Angaza Tailoring Hub • Sirende &amp; Endebess</div></div>';
   }
 
   window.angazaNoteChip=function(txt){var b=document.getElementById('nt216-body');if(b){b.value=(b.value?b.value+' ':'')+txt+' ';b.focus();}};
